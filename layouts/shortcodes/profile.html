@@ -1,0 +1,22 @@
+{{- /*
+  Author profile card: photo, name, title and profile links from
+  data/authors/<id>.yaml. Usage: {{< profile >}} or {{< profile id="john" >}}
+  The photo lives in assets/ so only the resized WebP is published.
+*/ -}}
+{{- $id := .Get "id" | default site.Params.geekblogAuthor -}}
+{{- with $a := index hugo.Data.authors $id -}}
+<div class="profile-card">
+  {{- with $a.photo }}{{ with resources.Get . }}
+    {{- $img := .Fill "400x400 Center webp q85" }}
+    <img class="profile-card__photo" src="{{ $img.RelPermalink }}" width="200" height="200" alt="Portrait of {{ $a.name }}" />
+  {{- end }}{{ end }}
+  <div class="profile-card__text">
+    <p class="profile-card__name">{{ $a.name }}</p>
+    {{- with $a.title }}<p class="profile-card__title">{{ . }}</p>{{ end }}
+    <p class="profile-card__links">
+      {{- with $a.linkedin }}<a href="{{ . }}" target="_blank" rel="me noopener">LinkedIn</a>{{ end }}
+      {{- with $a.github }}<a href="{{ . }}" target="_blank" rel="me noopener">GitHub</a>{{ end }}
+    </p>
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,23 @@
+{{- /*
+  Override of hugo-geekblog's Markdown link render hook (based on theme v6.0.1).
+  Local change: links to other sites open in a new tab (target="_blank",
+  rel="noopener") so readers keep the blog open. Links within the site
+  (relative paths, #anchors, and absolute johnhenriksson.se URLs) are unchanged.
+*/ -}}
+{{- $raw := or (hasPrefix .Text "<img") (hasPrefix .Text "<figure") -}}
+{{- $code := hasPrefix .Text "<code" -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := and (in (slice "http" "https") $u.Scheme) (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+<a
+  class="gblog-markdown__link{{- if $raw -}}
+    --raw
+  {{- else if $code -}}
+    --code
+  {{- end }}"
+  href="{{ .Destination | safeURL }}"
+  {{- with .Title }}{{ printf "title=\"%s\"" . | safeHTMLAttr }}{{- end }}
+  {{- if $external }} target="_blank" rel="noopener"{{- end }}
+>
+  {{- .Text | safeHTML -}}
+</a>
+{{- /* Drop trailing newlines */ -}}

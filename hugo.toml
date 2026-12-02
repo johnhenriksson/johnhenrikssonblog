@@ -20,7 +20,7 @@ disablePathToLower = true
   # Keep the header menu to Blog/About; tags are shown on each post instead
   geekblogTagsToMenu = false
 
-# Every post is written by John (shows the byline and fills schema.org author)
+# Every post is written by John (byline links to /about/ and fills schema.org author)
 [[cascade]]
   authors = ['john']
   [cascade.target]
@@ -54,7 +54,6 @@ disablePathToLower = true
     weight = 100
 
 [taxonomies]
-  author = "authors"
   tag = "tags"
 
 [mediaTypes]
