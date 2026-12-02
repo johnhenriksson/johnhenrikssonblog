@@ -34,10 +34,10 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 
 ## Repository layout
 
-- `hugo.toml` – site config (baseURL, `locale`, theme, `[params]` incl. home title/description and SEO settings, author cascade for `/blog/`, related-posts config, taxonomies `tags`/`authors`, Atom output, goldmark `unsafe = true`, class-based syntax highlighting).
-- `netlify.toml` – build command, Hugo version and per-context build commands.
+- `hugo.toml` – site config (baseURL, `locale`, theme, `[params]` incl. home title/description and SEO settings, author cascade for `/blog/`, related-posts config, taxonomy `tags` only (no `authors` taxonomy), Atom output, goldmark `unsafe = true`, class-based syntax highlighting).
+- `netlify.toml` – build command, Hugo version, per-context build commands, and `[[redirects]]` (`/authors/*` → `/about/`, 301). Put future URL moves here too.
 - `content/blog/<YYYY>/<slug>/index.md` – posts as **page bundles**; images live next to `index.md` (sometimes in an `img/` subfolder).
-- `content/about/index.md` – About page (`type: page`).
+- `content/about/index.md` – About page (`type: page`). It starts with `{{< profile >}}` (photo, title, LinkedIn/GitHub from the author data). To change the photo or profile links, edit `data/authors/john.yaml`, not the page.
 - `data/menu/extra.yml` – header menu (Blog, About).
 - `data/authors/john.yaml` – author profile (`name`, `url: /about/`, `title`, `photo`, `linkedin`, `github`). It feeds the byline, the `{{< profile >}}` card on the About page (`layouts/shortcodes/profile.html`), the `rel="me"` links and the About page's schema.org `ProfilePage` (`layouts/partials/head/rel-me.html`). The photo is `assets/images/john-henriksson.jpg`; it's in `assets/` rather than the page bundle so only a resized 400×400 WebP (no EXIF) is published. `geekblogAuthor = 'john'`, and every post gets `authors: [john]` via cascade. There is **no authors taxonomy**: a single-author list page only duplicated `/blog/`. Old `/authors/*` URLs 301-redirect to `/about/` (`netlify.toml`).
 - `layouts/_default/single.html` – overrides the theme's single page (based on theme v6.0.1): no feature-image banner, Disqus, "Related posts" (by shared tags), and a build error if a post has no `description`.
@@ -48,7 +48,7 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 - `layouts/partials/utils/featured.html` + `utils/og-card.html` – `og:image`: feature/cover image if present, else a generated 1200×630 card with the title (`assets/og/base.png` + Liberation Sans fonts in `assets/og/`).
 - `layouts/robots.txt` – served because `enableRobotsTXT = true`; points to the sitemap.
 - `layouts/partials/head/` – custom head (GA) and favicons.
-- `static/` – `custom.css` (theme color overrides, brand color `#16537e`, and the `height: auto` rule for post images), `syntax.css`, `brand.svg`, `favicon/`.
+- `static/` – `custom.css` (theme color overrides, brand color `#16537e`, the `height: auto` rule for post images, and the `.profile-card` styles), `syntax.css`, `brand.svg`, `favicon/`.
 - `public/`, `resources/_gen/`, `themes/` – build output, Hugo cache and downloaded theme; all git-ignored.
 
 ## Writing a new post
@@ -72,9 +72,10 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
    ```
    and reference with `{{< img name="export_policy" size="small" alt="Export Policy" >}}` (`size` optional).
    Plain markdown images (`![descriptive alt text](image.png)`) are preferred: they are resized automatically. Alt text is required.
-4. YouTube: `{{< youtube VIDEO_ID >}}`.
-5. Mermaid and other theme shortcodes are available (raw HTML is allowed in markdown).
-6. Style: practical, first-person how-to posts in English — state tested versions (e.g. "tested with ONTAP 9.17.1 and Veeam v12.3.2"), short intro, numbered steps, `##` sections, code blocks with a language tag.
+4. Links: plain Markdown `[text](url)`. External links open in a new tab automatically, so don't add `target` or raw `<a>` HTML. Use site-relative paths (`/blog/2024/ontap-hardening/`) for internal links.
+5. YouTube: `{{< youtube VIDEO_ID >}}`.
+6. Mermaid and other theme shortcodes are available (raw HTML is allowed in markdown).
+7. Style: practical, first-person how-to posts in English — state tested versions (e.g. "tested with ONTAP 9.17.1 and Veeam v12.3.2"), short intro, numbered steps, `##` sections, code blocks with a language tag.
 
 ## SEO rules (enforced or expected for every post)
 
@@ -107,6 +108,7 @@ To keep a post out of the repo/site without deleting it locally, it can be liste
 - When bumping Hugo, update `HUGO_VERSION` in `netlify.toml` (check the theme's `min_version`). When bumping the theme, update `THEME_VERSION` in `Makefile`, diff the theme's `baseof.html`, `single.html`, `partials/metadata.html`, `_markup/render-link.html` and `partials/utils/featured.html` against the overrides in `layouts/`, and check the variables in `static/custom.css` still exist.
 - **Workflow:** every change goes on a branch with a PR. Netlify builds a deploy preview at `https://deploy-preview-<PR#>--johnhenriksson.netlify.app`. Merge only when John asks (merging deploys to production), then check the live site.
 - Deploy previews and branch deploys run `make doc-assets && hugo …` (`netlify.toml`); production runs `make doc`. Any new build context must fetch the theme first, because it is not in git.
+- **CSS specificity:** the theme styles every image inside posts with `.gblog-markdown img` (border-radius, sizing). Custom selectors for elements in content must beat it: prefix them with `.gblog-markdown`, e.g. `.gblog-markdown .profile-card__photo`.
 - **Look at the rendered pages before calling a layout, template or CSS change done.** HTML/curl checks miss visual bugs (that is how squashed images reached production once). Use Playwright from a scratchpad venv (`python3 -m venv` lacks ensurepip here):
   ```bash
   uv venv <scratch>/pw && uv pip install -p <scratch>/pw/bin/python playwright && <scratch>/pw/bin/playwright install chromium
