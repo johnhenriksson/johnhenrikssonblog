@@ -378,7 +378,7 @@ This is the second of two test runs, start to finish. A Windows PC logged on as 
 
 ![Windows Explorer showing the invoice files on the projects share renamed to .locked after the attack](img/07-win-encrypted.png)
 
-**The alert** arrives in Mattermost with what the analyst needs to decide: what was hit, who is connected and from where, and where to go back to:
+**The alert** arrives in Mattermost with what the analyst needs to decide: what was hit, who is connected and from where, and where to go back to. ARP flagged the attack after 682 files, so the card shows 682 suspect files rather than all 1000:
 
 ![Mattermost alert card with the volume, suspect files, connected SMB user and clean snapshot, plus Isolate, Restore and Close buttons](img/08-mm-card.png)
 
