@@ -1,20 +1,19 @@
 baseURL = 'https://johnhenriksson.se/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'johnhenriksson.se'
 theme = 'hugo-geekblog'
 sectionPagesMenu = 'main'
-googleAnalytics = "G-577F6CRZMN"
 
 
 pluralizeListTitles = false
 
 # Geekblog required configuration
-pygmentsUseClasses = true
-pygmentsCodeFences = true
 disablePathToLower = true
 
-# Needed for mermaid shortcodes
 [markup]
+  [markup.highlight]
+    noClasses = false
+  # Needed for mermaid shortcodes and raw HTML in posts
   [markup.goldmark.renderer]
     unsafe = true
   [markup.tableOfContents]
@@ -23,6 +22,8 @@ disablePathToLower = true
 
 
 [services]
+  [services.googleAnalytics]
+    ID = 'G-577F6CRZMN'
   [services.disqus]
     shortname = 'johnhenriksson-se'
 
