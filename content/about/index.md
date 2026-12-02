@@ -1,7 +1,7 @@
 ---
 title: About
 date: 2024-02-27
-description: 
+description: 'John Henriksson is a NetApp Solution Engineer and VMUG Leader in Sweden, writing about storage, VMware, Kubernetes and infrastructure automation.'
 type: page
 ---
 

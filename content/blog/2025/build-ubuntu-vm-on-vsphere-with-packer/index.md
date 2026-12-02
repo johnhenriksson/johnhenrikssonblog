@@ -1,6 +1,8 @@
 ---
 title: 'Build Ubuntu 24.04 VM on vSphere with Packer'
 date: 2025-09-21
+description: 'Build an Ubuntu 24.04 VM template on VMware vSphere with HashiCorp Packer and autoinstall: install Packer, write the build file and run it.'
+tags: [vmware, vsphere, packer, homelab]
 ---
 A couple of years ago I did a post on how to use Packer to build Ubuntu 20.04 VM on vSphere. You can find it [here](https://johnhenriksson.se/blog/2020/build-ubuntu-vm-with-packer-on-vsphere/). It go a lot of reads and now I've made an update focused on 24.04 and also changed from yaml to hcl code. I did this because I'm on a mission to move VM's from an old KVM host to vSphere, instead of using some shady migration tool I will rebuild the VM's and move the configuration files. I want to free the KVM host to install Proxmox instead, more on that in a later post.
 

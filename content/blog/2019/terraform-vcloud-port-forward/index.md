@@ -1,7 +1,8 @@
 ---
 title: Port Forward on vCloud Director with Terraform
 date: 2019-12-24
-description: I'm continuing my journey in the Terraform world! In this post, I'll show you how to efficiently open multiple ports in a vCloud tenant with the help of Terraform!
+description: 'Open multiple ports at once in VMware vCloud Director with Terraform by creating NAT and firewall rules from a list of ports, with example code.'
+tags: [vmware, vcloud-director, terraform]
 ---
 ![Terraform + VMware](tf-vmware.png)
 

@@ -3,8 +3,12 @@
   Local changes vs. the theme:
     - featured/cover image banner at the top of posts is removed
     - Disqus comments are rendered below each post
+    - the build fails if a published blog post has no description (SEO check)
 */}}
 {{ define "main" }}
+  {{ if and (eq .Section "blog") (not .Draft) (not (trim .Description " ")) }}
+    {{ errorf "%s has no 'description' in its front matter. Add a 120-160 character summary." .File.Path }}
+  {{ end }}
   <article class="gblog-post" id="main-content" tabindex="-1">
     <header class="gblog-post__header">
       <h1 class="gblog-post__title">{{ partial "utils/title" . }}</h1>
@@ -18,6 +22,18 @@
     <section class="gblog-markdown">
       {{ partial "utils/content" . }}
     </section>
+    {{ if eq .Section "blog" }}
+      {{ with first 3 (.Site.RegularPages.Related .) }}
+        <section class="gblog-markdown gblog-related">
+          <h2>Related posts</h2>
+          <ul>
+            {{ range . }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+    {{ end }}
   </article>
   {{ template "_internal/disqus.html" . }}
 {{ end }}

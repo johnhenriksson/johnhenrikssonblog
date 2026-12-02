@@ -1,7 +1,8 @@
 ---
 title: NetApp Influencer of the Year 2019
 date: 2019-10-26
-description: A couple of days ago, the yearly NetApp partner event in Sweden took place. I'm incredebly grateful to have won the award!
+description: 'I won the NetApp Influencer of the Year 2019 award at the yearly NetApp partner event in Sweden. A short thank-you post to the community.'
+tags: [netapp, community]
 ---
 A couple of days ago, the yearly NetApp partner event in Sweden took place. When I got the invitation, I immediately accepted. But, days before, my kids got both chicken-pox and otitis at the same time, I was forced to cancel. 
 

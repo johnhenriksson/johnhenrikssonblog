@@ -1,7 +1,8 @@
 ---
 title: VMUG Sweden Leader Package
 date: 2019-09-13
-description: See what I got in the VMUG Leader welcome package!
+description: 'Unboxing the VMUG Leader welcome package from VMware after becoming a VMUG Leader in Sweden, ahead of our first community event.'
+tags: [vmware, community]
 ---
 
 I am proud to announce myself as a VMUG Leader in the Sweden Community! The journey has just started, and we've planned our first event in October! I'm super excited to be a part of the community and to lead the local group forward!

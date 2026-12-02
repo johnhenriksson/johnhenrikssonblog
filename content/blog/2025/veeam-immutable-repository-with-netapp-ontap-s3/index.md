@@ -1,6 +1,8 @@
 ---
 title: 'Veeam Immutable Repository with NetApp ONTAP S3'
 date: 2025-10-31
+description: 'Set up an immutable Veeam Backup & Replication repository on NetApp ONTAP S3 with Object Lock. Tested with ONTAP 9.17.1 and Veeam 12.3.2.'
+tags: [netapp, ontap, veeam]
 ---
 
 In this blog post I will go through how to use the NetApp ONTAP storage to enable Immutable S3 repository in Veeam.

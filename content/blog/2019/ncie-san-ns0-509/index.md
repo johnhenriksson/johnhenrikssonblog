@@ -1,7 +1,8 @@
 ---
 title: NetApp NCIE-SAN NS0-509 Review
 date: 2019-09-16
-description: I've just passed the NS0-509 exam!
+description: 'My review of the NetApp NCIE-SAN NS0-509 exam: my background with ONTAP SAN and what to expect if you are planning to take the exam.'
+tags: [netapp, ontap, certification]
 ---
 I've stepped out of the certification room, super excited to have passed the NS0-509 exam. It was a challenge! I did pass the NCSA (NS0-160) exam before the summer, so I had some experience in how the NetApp certification program works. I'll share my experience with the NS0-509 exam in this blog post.
 

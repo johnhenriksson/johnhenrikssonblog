@@ -1,7 +1,8 @@
 ---
 title: Deploy K8s VM's with Terraform on vSphere
 date: 2021-01-21
-description: In this blog post I show you how to deploy VMs with Terraform on vSphere. The VMs are full clones from my Packer template that I've built in a previous blog post. These VMs are the ready to be configured as kubernetes nodes.
+description: 'Deploy Kubernetes node VMs on VMware vSphere with Terraform as full clones of a Packer Ubuntu template, with secrets managed in pass.'
+tags: [vmware, vsphere, terraform, kubernetes, homelab]
 featured: ./feature.png
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: "VMUG Sweden Event October"
 date: 2019-10-04
-description: "The first VMUG event in Sweden went awesome! I had a blast listening to the sessions and networking with all the people."
+description: 'Recap of the first VMUG Sweden event in October 2019: VMware sessions on VMworld news, Tanzu and Project Pacific, plus thanks to sponsors.'
+tags: [vmware, community]
 ---
 
 First of all, I would like to thank everyone that attended our first VMUG event in Sweden. Also, a BIG thank you to our sponsors! 

@@ -1,7 +1,8 @@
 ---
 title: "Locking Down Your NetApp ONTAP: A Comprehensive Security Guide for Safeguarding Your Data"
 date: 2024-02-27
-description: 
+description: 'NetApp ONTAP security hardening guide: image validation, admin accounts, authentication methods, password rules, admin access and login banners.'
+tags: [netapp, ontap, security]
 ---
 
 Welcome to my blog post on the security hardening guide for NetApp ONTAP! In this post, we will provide you with all the information you need to ensure the security of your NetApp ONTAP deployment. We will cover topics such as image validation, local storage administrator accounts, authentication methods, and more. So let's dive in!

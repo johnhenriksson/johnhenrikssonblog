@@ -1,7 +1,8 @@
 ---
 title: Create VM on VMware vCloud Director with Terraform
 date: 2019-11-20
-description: I'm diving in to the world of infrastructure as code. In this post I'll show you how to automate the process of creating a VM in vCloud Director with the help of Terraform.
+description: 'Create a VM in VMware vCloud Director with Terraform: provider setup, variables, network data source, vApp and VM resources, with full example code.'
+tags: [vmware, vcloud-director, terraform]
 ---
 
 ![code on computer](./code-table.jpg)

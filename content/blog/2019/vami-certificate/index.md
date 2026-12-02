@@ -1,7 +1,8 @@
 ---
 title: "VAMI Certificate in SSL Hybrid Mode"
 date: 2019-08-09
-description: "VAMI does not display the new certificate when configured as subordinate CA."
+description: 'Fix the vCenter VAMI on port 5480 still using a self-signed certificate when the vCSA is a subordinate CA in SSL hybrid mode, step by step.'
+tags: [vmware, vsphere, security]
 ---
 
 When you've configured your vCenter Server Appliance to be a subordinate certificate authority, the VAMI interface at https://vcenter:5480 doesn't use the new certificate, and it uses a self-signed certificate. In this post, I show you how to resolve this.

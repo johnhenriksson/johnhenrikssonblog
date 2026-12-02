@@ -1,7 +1,8 @@
 ---
 title: Deploy VMware Cloud Director with PowerShell
 date: 2020-06-04
-description: Recently, I deployed VCD in my home lab. To quickly bring it up and down, as I usually do in my lab, I created a PS script to deploy VCD. In this post I'll walk through the script.
+description: 'Deploy the VMware Cloud Director 10.1 appliance with a PowerShell and PowerCLI script, so you can quickly bring VCD up and down in a home lab.'
+tags: [vmware, vcloud-director, powershell, homelab]
 ---
 In my home lab, I like to automate as much as possible so I can bring stuff up/down quickly. To achieve this I use several tools such as Ansible, Terraform and PowerShell. This time I decided on using PowerShell to quickly bring up VCD with the same settings every time.
 

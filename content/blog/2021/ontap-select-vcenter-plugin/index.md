@@ -1,7 +1,8 @@
 ---
 title: ONTAP Select vCenter Plug-In
 date: 2021-04-22
-description: ONTAP Select is the software-defined version of NetApps storage operating system ONTAP. With ONTAP Select, you can get the benefits of ONTAP on top of any hardware as you can deploy it on bare-metal, KVM, or VMware. This post will show you how to deploy ONTAP Select vCenter Plug-In to easier manage your software-defined storage clusters.
+description: 'Deploy the NetApp ONTAP Select vCenter plug-in to install and manage software-defined ONTAP Select clusters directly from VMware vCenter.'
+tags: [netapp, ontap, vmware]
 featured: ./img/ontap_select_deploy.jpg
 ---
 

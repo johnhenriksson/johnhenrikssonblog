@@ -1,0 +1,23 @@
+{{- /*
+  Generates a 1200x630 social share card (og:image) from assets/og/base.png
+  with the page title, and returns its absolute URL. Hugo caches the result.
+*/ -}}
+{{- $base := resources.Get "og/base.png" -}}
+{{- $bold := resources.Get "og/LiberationSans-Bold.ttf" -}}
+{{- $regular := resources.Get "og/LiberationSans-Regular.ttf" -}}
+
+{{- $title := .Site.Params.homeTitle | default .Site.Title -}}
+{{- if not .IsHome }}{{ $title = partial "utils/title" . }}{{ end -}}
+{{- $size := cond (gt (len $title) 60) 56 68 -}}
+
+{{- $filters := slice
+  (images.Text $title (dict
+    "color" "#ffffff" "size" $size "lineSpacing" 14 "x" 80 "y" 110
+    "font" $bold "alignx" "left"))
+  (images.Text "johnhenriksson.se" (dict
+    "color" "#cfe2f3" "size" 34 "x" 80 "y" 568
+    "font" $regular "alignx" "left"))
+-}}
+{{- $card := $base | images.Filter $filters -}}
+{{- $card = $card.Process "jpeg q85" -}}
+{{- return $card.Permalink -}}

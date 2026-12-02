@@ -1,7 +1,8 @@
 ---
 title: Trident - Persistance in an Ephemeral World
 date: 2020-10-02
-description: In this post, I'll explore what value Trident and persistent storage brings to the ephemeral world of Kubernetes.
+description: 'What NetApp Trident is and why persistent storage matters for stateful applications on Kubernetes, with resources to learn more.'
+tags: [netapp, trident, kubernetes]
 featured: ./trident-logo.png
 ---
 

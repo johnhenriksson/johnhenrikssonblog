@@ -3,12 +3,29 @@ locale = 'en-us'
 title = 'johnhenriksson.se'
 theme = 'hugo-geekblog'
 sectionPagesMenu = 'main'
-
-
+enableRobotsTXT = true
+enableGitInfo = true
 pluralizeListTitles = false
-
 # Geekblog required configuration
 disablePathToLower = true
+
+[params]
+  homeTitle = 'John Henriksson – NetApp, VMware & infrastructure automation'
+  description = 'Hands-on guides on NetApp ONTAP, VMware vSphere, Veeam, Proxmox, Kubernetes and infrastructure as code by John Henriksson, NetApp Solution Engineer.'
+  geekblogAuthor = 'john'
+  # Show date, reading time, tags and author on posts (theme default is "posts")
+  geekblogContentSection = 'blog'
+  # Index the blog list and tag pages; keep the taxonomy overviews and 404 out
+  geekblogSeoIgnore = ['taxonomy', '404']
+  # Keep the header menu to Blog/About; tags are shown on each post instead
+  geekblogTagsToMenu = false
+
+# Every post is written by John (shows the byline and fills schema.org author)
+[[cascade]]
+  authors = ['john']
+  [cascade.target]
+    path = '{/blog/**}'
+
 
 [markup]
   [markup.highlight]
@@ -26,6 +43,15 @@ disablePathToLower = true
     ID = 'G-577F6CRZMN'
   [services.disqus]
     shortname = 'johnhenriksson-se'
+
+# Related posts (shown under each post) are matched on shared tags
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
 
 [taxonomies]
   author = "authors"
