@@ -23,6 +23,15 @@ make clean        # removes themes/ and public/
 
 Run `make doc-assets` once before `hugo server` so the theme exists locally. Use the same Hugo version as `netlify.toml`; a build should produce no `WARN deprecated` lines.
 
+Hugo is not installed on this machine. Download the pinned version into the scratchpad instead of installing it system-wide:
+
+```bash
+curl -sSL https://github.com/gohugoio/hugo/releases/download/v0.171.0/hugo_extended_0.171.0_linux-amd64.tar.gz | tar -xz -C <scratch>/ hugo
+<scratch>/hugo --gc -d <scratch>/out --cacheDir <scratch>/cache   # keep build output out of the repo
+```
+
+The first build takes ~40 s because every image is resized. Netlify has no Hugo cache, so every Netlify build pays this cost.
+
 ## Repository layout
 
 - `hugo.toml` – site config (baseURL, `locale`, theme, `[params]` incl. home title/description and SEO settings, author cascade for `/blog/`, related-posts config, taxonomies `tags`/`authors`, Atom output, goldmark `unsafe = true`, class-based syntax highlighting).
@@ -33,11 +42,11 @@ Run `make doc-assets` once before `hugo server` so the theme exists locally. Use
 - `data/authors/john.yaml` – author profile (`geekblogAuthor = 'john'`; every post gets `authors: [john]` via cascade).
 - `layouts/_default/single.html` – overrides the theme's single page (based on theme v6.0.1): no feature-image banner, Disqus, "Related posts" (by shared tags), and a build error if a post has no `description`.
 - `layouts/_default/baseof.html` – theme copy (v6.0.1); only change is the home `<title>` from `params.homeTitle`.
-- `layouts/_default/_markup/render-image.html` – Markdown image hook: resizes bundle PNG/JPG to WebP (800w/1600w), adds width/height and lazy loading, links to the original; **build fails on missing alt text**.
+- `layouts/_default/_markup/render-image.html` – Markdown image hook: resizes bundle PNG/JPG to WebP (800w/1600w), adds width/height and lazy loading, links to the original; **build fails on missing alt text**. Relies on `.gblog-markdown img { height: auto; }` in `static/custom.css`. The theme only sets `max-width: 100%`, so without that rule the width/height attributes squash every image.
 - `layouts/partials/utils/featured.html` + `utils/og-card.html` – `og:image`: feature/cover image if present, else a generated 1200×630 card with the title (`assets/og/base.png` + Liberation Sans fonts in `assets/og/`).
 - `layouts/robots.txt` – served because `enableRobotsTXT = true`; points to the sitemap.
 - `layouts/partials/head/` – custom head (GA) and favicons.
-- `static/` – `custom.css` (theme color overrides, brand color `#16537e`), `syntax.css`, `brand.svg`, `favicon/`.
+- `static/` – `custom.css` (theme color overrides, brand color `#16537e`, and the `height: auto` rule for post images), `syntax.css`, `brand.svg`, `favicon/`.
 - `public/`, `resources/_gen/`, `themes/` – build output, Hugo cache and downloaded theme; all git-ignored.
 
 ## Writing a new post
@@ -75,6 +84,17 @@ Run `make doc-assets` once before `hugo server` so the theme exists locally. Use
 - Keep source images reasonable (screenshots as PNG, photos as JPG under ~2 MB); the build resizes them, but the originals stay in git.
 - After adding posts, the sitemap (`/sitemap.xml`) and `robots.txt` update automatically; Google Search Console/Bing Webmaster Tools are managed by John.
 
+## Reviewing a post John has added
+
+New posts are often drafted elsewhere (e.g. for LinkedIn) and dropped in without Hugo conventions. Check for:
+
+- **Missing front matter.** A `# Title` heading on line 1 with no `---` block fails the build (no description) and has no date. Move the title into front matter (aim for ~60 characters) and delete the H1, because the theme renders the title.
+- **LinkedIn leftovers:** a trailing `#Hashtag` line (remove it; use `tags`), "see my LinkedIn post" with no link (ask John for the URL), bare bold URLs (use descriptive link text).
+- **Alt text.** Open each screenshot and describe what it actually shows. Don't guess from the surrounding text.
+- **Code blocks** without a language: use `text` for the ONTAP CLI and other device CLIs, and `bash`, `xml`, `yaml` and so on where they fit.
+- **Links to the companion GitHub repo:** check that the files the post names exist (`gh api repos/johnhenriksson/<repo>/contents/<path>`) and that names, IDs and env vars match the code.
+- Internal links to related earlier posts. American spelling.
+
 To keep a post out of the repo/site without deleting it locally, it can be listed in `.gitignore` under "unwanted blog posts" (as done for the Proxmox NFS post), or set `draft: true`.
 
 ## Conventions & gotchas
@@ -83,4 +103,10 @@ To keep a post out of the repo/site without deleting it locally, it can be liste
 - The working copy is synced from macOS and picks up AppleDouble `._*` files and `.DS_Store`; both are git-ignored. Never force-add them.
 - `disablePathToLower = true`: URL paths keep the folder name's case — keep slugs lowercase kebab-case.
 - When bumping Hugo, update `HUGO_VERSION` in `netlify.toml` (check the theme's `min_version`). When bumping the theme, update `THEME_VERSION` in `Makefile`, diff the theme's `baseof.html`, `single.html` and `partials/utils/featured.html` against the overrides in `layouts/`, and check the variables in `static/custom.css` still exist.
-- Do upgrades on a branch and open a PR; Netlify builds a deploy preview to review before merging to `main`.
+- **Workflow:** every change goes on a branch with a PR. Netlify builds a deploy preview at `https://deploy-preview-<PR#>--johnhenriksson.netlify.app`. Merge only when John asks (merging deploys to production), then check the live site.
+- Deploy previews and branch deploys run `make doc-assets && hugo …` (`netlify.toml`); production runs `make doc`. Any new build context must fetch the theme first, because it is not in git.
+- **Look at the rendered pages before calling a layout, template or CSS change done.** HTML/curl checks miss visual bugs (that is how squashed images reached production once). Use Playwright from a scratchpad venv (`python3 -m venv` lacks ensurepip here):
+  ```bash
+  uv venv <scratch>/pw && uv pip install -p <scratch>/pw/bin/python playwright && <scratch>/pw/bin/playwright install chromium
+  ```
+  Screenshot the affected pages at 1280 px and 390 px wide. For images, compare `naturalWidth/naturalHeight` with the rendered box ratio. Test against a local build (`python3 -m http.server` in the output dir) or the deploy preview.
