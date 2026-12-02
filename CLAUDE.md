@@ -8,7 +8,7 @@ Topics: NetApp ONTAP, VMware/vSphere, Veeam, Proxmox, Terraform/Packer/Ansible, 
 - **Hugo** static site generator, built on Netlify with Hugo `0.171.0` (pinned in `netlify.toml`).
 - **Theme:** [hugo-geekblog](https://github.com/thegeeklab/hugo-geekblog) `v6.0.1` (requires Hugo >= 0.160).
   - The theme is **not** in git. `make doc` / `make doc-assets` downloads the release tarball into `themes/` (git-ignored), pinned by `THEME_VERSION` in the `Makefile`.
-- **Hosting/CI:** GitHub (`git@github.com:johnhenriksson/johnhenrikssonblog.git`) → Netlify. Pushing to `main` deploys to production. Deploy previews and branch deploys use `hugo --gc --minify` (previews also `--buildFuture`).
+- **Hosting/CI:** GitHub (`git@github.com:johnhenriksson/johnhenrikssonblog.git`) → Netlify. Pushing to `main` deploys to production. All contexts build with `hugo --gc --minify` (previews also `--buildFuture`).
 - Extras: Google Analytics (`[services.googleAnalytics]` in `hugo.toml`, injected via `layouts/partials/head/custom.html`), Disqus comments (`services.disqus`), Atom feed at `/feed.xml`.
 
 ## Commands

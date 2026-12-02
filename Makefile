@@ -14,7 +14,7 @@ doc-assets:
 
 .PHONY: doc-build
 doc-build:
-	cd $(BASEDIR); hugo
+	cd $(BASEDIR); hugo --gc --minify
 
 .PHONY: clean
 clean:
