@@ -1,2 +1,15 @@
 <!-- You can add custom elements to the page header here. -->
 {{ template "_internal/google_analytics.html" . }}
+<script>
+  // Open links to other sites in a new tab. Markdown links already get this from
+  // layouts/_default/_markup/render-link.html; this covers links in theme
+  // templates and raw HTML (e.g. the footer).
+  document.addEventListener("DOMContentLoaded", function () {
+    for (const a of document.querySelectorAll("a[href^='http']")) {
+      if (a.hostname !== location.hostname && !a.target) {
+        a.target = "_blank";
+        a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+      }
+    }
+  });
+</script>

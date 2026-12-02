@@ -24,3 +24,9 @@
 [context.next.environment]
   HUGO_ENABLEGITINFO = "true"
 
+
+# The authors taxonomy was removed (single author); send old author pages to About
+[[redirects]]
+  from = "/authors/*"
+  to = "/about/"
+  status = 301
