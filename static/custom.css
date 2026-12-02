@@ -164,3 +164,37 @@
 .gblog-markdown img {
   height: auto;
 }
+
+/* Author profile card on the About page ({{< profile >}} shortcode) */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1rem 0 2rem;
+}
+.gblog-markdown .profile-card__photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.profile-card__text p {
+  margin: 0.15rem 0;
+}
+.profile-card__name {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.profile-card__links a {
+  margin-right: 1rem;
+}
+@media (max-width: 30rem) {
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .profile-card__links a {
+    margin: 0 0.5rem;
+  }
+}

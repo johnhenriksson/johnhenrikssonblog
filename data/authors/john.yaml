@@ -1,2 +1,6 @@
 name: John Henriksson
 url: /about/
+title: NetApp Solution Engineer
+photo: images/john-henriksson.jpg   # in assets/, resized at build time
+linkedin: https://www.linkedin.com/in/john-henriksson-1964a690/
+github: https://github.com/johnhenriksson
