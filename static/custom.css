@@ -159,3 +159,8 @@
       --footer-link-color-visited: #ffcc5c;
     }
   }
+/* Markdown images carry width/height attributes (render-image hook) so the
+   browser can reserve space; keep the aspect ratio when max-width shrinks them. */
+.gblog-markdown img {
+  height: auto;
+}
