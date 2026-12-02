@@ -3,7 +3,7 @@
   command = "make doc"
 
   [build.environment]
-    HUGO_VERSION = "0.152.2"
+    HUGO_VERSION = "0.171.0"
 
 [context.production.environment]
   HUGO_ENV           = "production"

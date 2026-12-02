@@ -1,24 +1,12 @@
+{{/*
+  Override of hugo-geekblog's layouts/_default/single.html (based on theme v6.0.1).
+  Local changes vs. the theme:
+    - featured/cover image banner at the top of posts is removed
+    - Disqus comments are rendered below each post
+*/}}
 {{ define "main" }}
-  <article class="gblog-post">
+  <article class="gblog-post" id="main-content" tabindex="-1">
     <header class="gblog-post__header">
-      {{ $source := ($.Resources.ByType "image").GetMatch "{*feature*,*cover*,*thumbnail*}" }}
-      {{ with $source }}
-        <!-- <div class="gblog-post__feature">
-          <picture>
-            {{ $featured := .Fill (printf "910x280 %s" (default "Smart" .Params.anchor)) }}
-            <source srcset="{{ $featured.Permalink }}" />
-            <img
-              src="{{ $featured.Permalink }}"
-              alt="{{ default (partial "utils/title" $) .Params.description }}"
-            />
-          </picture>
-          {{ with $source.Params.credits }}
-            <span>Credits: {{ . | $.Page.RenderString | safeHTML }}</span>
-          {{ end }}
-        </div> -->
-      {{ end }}
-
-
       <h1 class="gblog-post__title">{{ partial "utils/title" . }}</h1>
 
       {{ if or (eq .Type (default "posts" .Site.Params.geekblogContentSection)) (eq .Type "post") }}

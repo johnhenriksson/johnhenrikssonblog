@@ -1,5 +1,12 @@
-#unwanted blog posts
+# Unwanted / unpublished blog posts (kept locally only)
 /content/blog/2025/configure-netapp-ontap-nfs-with-proxmox-ve/
-/public/
 
+# Build output and Hugo caches
+/public/
+/resources/_gen/
+/themes/
+.hugo_build.lock
+
+# macOS metadata
 .DS_Store
+._*
