@@ -1,0 +1,49 @@
+{{- /*
+  Markdown image render hook: ![alt](image.png "optional title")
+
+  Page-bundle images (PNG/JPG) are resized at build time and served as WebP
+  with explicit width/height and lazy loading. The image links to the
+  original file. External URLs, GIFs and SVGs are passed through unchanged.
+
+  The build fails if an image has no alt text (SEO/accessibility check).
+*/ -}}
+{{- if not (trim .PlainText " ") -}}
+  {{- errorf "Image %q in %s has no alt text. Use ![description](%s)." .Destination .Page.File.Path .Destination -}}
+{{- end -}}
+
+{{- $alt := .PlainText -}}
+{{- $src := .Destination -}}
+{{- $res := "" -}}
+{{- $u := urls.Parse .Destination -}}
+{{- if not $u.IsAbs -}}
+  {{- $res = .Page.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
+{{- end -}}
+
+{{- if and $res (in (slice "png" "jpeg") $res.MediaType.SubType) -}}
+  {{- $small := $res -}}
+  {{- $large := $res -}}
+  {{- if gt $res.Width 800 }}{{ $small = $res.Resize "800x webp q80" }}{{ else }}{{ $small = $res.Process "webp q80" }}{{ end -}}
+  {{- if gt $res.Width 1600 }}{{ $large = $res.Resize "1600x webp q80" }}{{ else }}{{ $large = $res.Process "webp q80" }}{{ end -}}
+  <a class="gblog-markdown__link--raw" href="{{ $res.RelPermalink }}">
+    <img
+      src="{{ $large.RelPermalink }}"
+      srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+      sizes="(max-width: 900px) 100vw, 900px"
+      width="{{ $large.Width }}"
+      height="{{ $large.Height }}"
+      alt="{{ $alt }}"
+      {{- with .Title }} title="{{ . }}"{{ end }}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+{{- else -}}
+  <img
+    src="{{ $src | safeURL }}"
+    alt="{{ $alt }}"
+    {{- with .Title }} title="{{ . }}"{{ end }}
+    loading="lazy"
+    decoding="async"
+  />
+{{- end -}}
+{{- /* Drop trailing newlines */ -}}

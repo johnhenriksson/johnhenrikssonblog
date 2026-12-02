@@ -1,7 +1,8 @@
 ---
 title: VMware Proactive HA
 date: 2019-11-14
-description: In this post I'll explain what Proactive HA is and why you need it!
+description: 'What VMware vSphere Proactive HA is, how it extends DRS with vendor health providers to move VMs off degraded hosts, and why you want it.'
+tags: [vmware, vsphere]
 ---
 You are a VMware Administrator. In your data center, there's a vSphere 6.0 cluster running rock-solid! But, with the 6.0 end of support coming up March 12, 2020, you're forced to look into the newer version of vSphere. You may have noticed that there's been a couple of improvements and new features since 6.0 came out. In this post, I'll walk you through the feature called Proactive HA, released in 6.5.
 

@@ -1,7 +1,8 @@
 ---
 title: Top 5 NetApp blogs to follow in 2019
 date: 2019-11-10
-description: Learn the top 5 NetApp blogs to follow in 2019!
+description: 'NetApp blogs worth following in 2019: IOPS.ca, Why do you like WAFLs?, thePub, Why Is the Internet Broken? and more ONTAP community blogs.'
+tags: [netapp, ontap, community]
 ---
 
 If you're like me, eager to learn and absorb all of the knowledge, you need to have a couple of useful blogs to follow. In this post, I list 5 of my favorite NetApp blogs that I follow regularly.

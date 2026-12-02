@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /categories/
+Sitemap: {{ "sitemap.xml" | absURL }}

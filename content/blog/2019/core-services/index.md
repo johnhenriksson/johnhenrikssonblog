@@ -1,7 +1,8 @@
 ---
 title: Core Services needed to run VMware vSphere
 date: "2019-08-04"
-description: "What do you need in place before you set up VMware vSphere? In this post, you'll learn about the core services DNS, NTP, CA, and AD."
+description: 'Which core services does VMware vSphere need before you install it? A design guide to DNS, NTP, certificate authority and Active Directory.'
+tags: [vmware, vsphere]
 ---
 Often when we set up vSphere environments, there are already some things running. Sometimes it may be an Active Directory domain with DNS, NTP, CA, and all that setup. However, if you're setting up a completely new environment, none of that may exist. What should you do then? We'll cover all of that in this post.
 

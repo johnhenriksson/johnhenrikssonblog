@@ -1,7 +1,8 @@
 ---
 title: Monitor Trident with Prometheus and Grafana
 date: 2021-09-13
-description: Trident provides Prometheus metrics endpoints that you can use to monitor Trident, its performance, and understand your environment. In this blog we’ll deep dive in to how to install and configure Prometheus to monitor Trident.
+description: 'Monitor NetApp Trident with Prometheus and Grafana: deploy the Prometheus Operator, scrape Trident metrics and build a Grafana dashboard.'
+tags: [netapp, trident, kubernetes, prometheus]
 featured: ./img/featured.png
 ---
 

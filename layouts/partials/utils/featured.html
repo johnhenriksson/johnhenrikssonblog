@@ -1,0 +1,23 @@
+{{- /*
+  Override of hugo-geekblog's utils/featured partial (used for og:image,
+  twitter:image and schema.org thumbnailUrl).
+
+  Order:
+    1. a page-bundle image named *feature*, *cover* or *thumbnail* (theme behaviour)
+    2. `images` in front matter (theme behaviour)
+    3. a generated 1200x630 share card with the page title (local addition)
+*/ -}}
+{{- $img := "" -}}
+
+{{- with $source := ($.Resources.ByType "image").GetMatch "{*feature*,*cover*,*thumbnail*}" -}}
+  {{- $featured := .Fill (printf "1200x630 %s" (default "Smart" .Params.anchor)) -}}
+  {{- $img = $featured.Permalink -}}
+{{- else -}}
+  {{- with $.Params.images -}}
+    {{- $img = index . 0 | absURL -}}
+  {{- else -}}
+    {{- $img = partial "utils/og-card" . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $img -}}

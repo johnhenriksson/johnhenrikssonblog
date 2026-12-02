@@ -1,6 +1,8 @@
 ---
 title: 'Block Youtube Shorts on Network'
 date: 2025-09-18
+description: 'Block YouTube Shorts on your home network while regular YouTube keeps working, using Pi-hole DNS, an Nginx proxy and your own CA certificate.'
+tags: [homelab, networking]
 ---
 YouTube Shorts is an annoying, addictive video service that my kids love. I've been looking for a way to disable just the shorts feature as they are allowed to view "classic videos". In my search I stumbled upon this guide, which I've extended on https://dealancer.medium.com/blocking-youyube-shorts-with-nginx-and-nextdns-c2ccb0ff5452 
 

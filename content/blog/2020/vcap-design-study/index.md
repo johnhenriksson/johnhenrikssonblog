@@ -1,7 +1,8 @@
 ---
 title: VCAP Design Study Notes
 date: 2020-02-19
-description: I've started my first learning project of 2020. We all need to evolve and expand our knowledge. It's time for me to take a shot on the VCAP6.5-DCV Design exam. In this post I'll share my preperations for the exam.
+description: 'Study notes for the VMware VCAP6.5-DCV Design exam: RAMPS and RCAR explained, covering requirements, constraints, assumptions and risks.'
+tags: [vmware, vsphere, certification]
 ---
 
 

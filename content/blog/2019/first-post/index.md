@@ -1,7 +1,8 @@
 ---
 title: My first post
 date: "2019-07-30"
-description: "This is my first blog in my blog adventure, wish me good luck!"
+description: 'My first post on johnhenriksson.se: starting a tech blog and how I built the first version of the site with Gatsby and Netlify.'
+tags: [community]
 ---
 
 I followed Dave Ceddias awesome guide on how to get a Gatsbyjs blog up and running, [you'll find the guide here](https://daveceddia.com/start-blog-gatsby-netlify/).

@@ -1,9 +1,14 @@
 ---
 title: Build Ubuntu 20.04 VM on vSphere with Packer
 date: 2020-12-18
-description: Packer is an open-source tool for creating virtual machine images with the help of code. In this post I'll show you how I use Packer to build my Ubuntu VM template in vSphere.
+description: 'Build an Ubuntu 20.04 VM template on VMware vSphere with HashiCorp Packer: SSH, password and identity settings. A 24.04 version is also available.'
+tags: [vmware, vsphere, packer, homelab]
 featured: ./featured.png
 ---
+
+{{< hint type=note title="Updated version available" >}}
+This post covers Ubuntu 20.04. For Ubuntu 24.04 with autoinstall, read the updated guide: [Build Ubuntu 24.04 VM on vSphere with Packer](/blog/2025/build-ubuntu-vm-on-vsphere-with-packer/).
+{{< /hint >}}
 
 I have a home lab in my basement for learning purposes and to be able to create useful content on this blog. My next mission is to learn more about Kubernetes and advance my knowledge of IaC and Linux. For this, I need a consistent way to build and deploy Ubuntu VM's. In this post, I'll show you how I use Packer to create VM templates on vSphere.
 

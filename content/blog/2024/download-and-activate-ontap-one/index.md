@@ -1,7 +1,8 @@
 ---
 title: Download and Activate ONTAP One
 date: 2024-02-26
-description: In early 2023 NetApp released the new licensing model ONTAP One which made it possible for everyone with active support to get use of premium-priced features such as SnapLock and Anti Ransomware. In this post, I will cover how you download and enable the new license on your system
+description: 'How to download and activate NetApp ONTAP One licenses on an existing cluster to unlock SnapLock, Anti-Ransomware and other premium features.'
+tags: [netapp, ontap]
 ---
 
 In early 2023 NetApp released the new licensing model ONTAP One which made it possible for everyone with active support to get use of premium-priced features such as SnapLock and Anti Ransomware. In this post, I will cover how you download and enable the new license on your system

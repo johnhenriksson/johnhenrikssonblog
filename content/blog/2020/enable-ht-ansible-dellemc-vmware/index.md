@@ -1,7 +1,8 @@
 ---
 title: Enable Hyperthreading in BIOS with Ansible on VMware hosts
 date: 2020-03-22
-description: I was faced with enabling HT on a VMware cluster and decided to use Ansible for this. In this post you'll find the play I used.
+description: 'Enable Hyper-Threading in the BIOS of Dell EMC PowerEdge VMware hosts with Ansible and iDRAC Redfish after mitigating L1TF (CVE-2018-3646).'
+tags: [vmware, vsphere, ansible, security]
 ---
 
 ![Ansible PowerEdge Modules](./ansible-poweredge.jpg)
