@@ -47,8 +47,8 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 - `layouts/_default/_markup/render-image.html` – Markdown image hook: resizes bundle PNG/JPG to WebP (800w/1600w), adds width/height and lazy loading, links to the original; **build fails on missing alt text**. Relies on `.gblog-markdown img { height: auto; }` in `static/custom.css`. The theme only sets `max-width: 100%`, so without that rule the width/height attributes squash every image.
 - `layouts/partials/utils/featured.html` + `utils/og-card.html` – `og:image`: feature/cover image if present, else a generated 1200×630 card with the title (`assets/og/base.png` + Liberation Sans fonts in `assets/og/`).
 - `layouts/robots.txt` – served because `enableRobotsTXT = true`; points to the sitemap.
-- `layouts/partials/head/` – custom head (GA) and favicons.
-- `static/` – `custom.css` (theme color overrides, brand color `#16537e`, the `height: auto` rule for post images, and the `.profile-card` styles), `syntax.css`, `brand.svg`, `favicon/`.
+- `layouts/partials/head/` – custom head (GA, external-link script, Disqus reload when the color toggle changes), `rel-me.html` and favicons.
+- `static/` – `custom.css` (theme color overrides, brand color `#16537e`, the `height: auto` rule for post images, the `.profile-card` styles, and `#disqus_thread iframe { color-scheme: light; }` which keeps Disqus readable in dark mode), `syntax.css`, `brand.svg`, `favicon/`.
 - `public/`, `resources/_gen/`, `themes/` – build output, Hugo cache and downloaded theme; all git-ignored.
 
 ## Writing a new post

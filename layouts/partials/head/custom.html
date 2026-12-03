@@ -12,4 +12,10 @@
       }
     }
   });
+  // Disqus picks light or dark from the page's text color when it loads. When the
+  // reader switches the theme's color toggle (a color-toggle-* class on <html>),
+  // reload it so it matches.
+  new MutationObserver(function () {
+    if (window.DISQUS) window.DISQUS.reset({ reload: true });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 </script>
