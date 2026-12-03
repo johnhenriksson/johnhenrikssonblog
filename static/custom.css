@@ -198,3 +198,9 @@
     margin: 0 0.5rem;
   }
 }
+
+/* Disqus: the theme declares <meta name="color-scheme" content="light dark">, so in
+   dark mode Chrome paints an opaque white canvas behind any iframe whose document
+   doesn't match (Disqus doesn't declare one) and its light dark-theme text becomes
+   unreadable. Forcing the iframe to "light" keeps it transparent in both modes. */
+#disqus_thread iframe { color-scheme: light; }
