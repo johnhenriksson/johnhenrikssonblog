@@ -89,7 +89,7 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 
 ## Reviewing a post John has added
 
-New posts are often drafted elsewhere (e.g. for LinkedIn) and dropped in without Hugo conventions. Check for:
+New posts are often drafted elsewhere (e.g. for LinkedIn) and dropped in without Hugo conventions. The `review-post` skill (`.claude/skills/review-post/`) is the step-by-step procedure: find, check, fix, build, check visually, PR, merge, verify live. It has two helper scripts: `check_images.py` and `check_live.sh`. Check for:
 
 - **Wrong file name.** The post must be `index.md`. A draft saved as `article.md` (or any other name) is published as a separate page at `<slug>/article/` instead of the post, and its `img/` paths no longer resolve. Rename it with plain `mv` (the file is untracked).
 - **Missing front matter.** A `# Title` heading on line 1 with no `---` block fails the build (no description) and has no date. Move the title into front matter (aim for ~60 characters) and delete the H1, because the theme renders the title.
