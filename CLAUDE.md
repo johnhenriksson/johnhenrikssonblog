@@ -89,14 +89,17 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 
 ## Reviewing a post John has added
 
-New posts are often drafted elsewhere (e.g. for LinkedIn) and dropped in without Hugo conventions. Check for:
+New posts are often drafted elsewhere (e.g. for LinkedIn) and dropped in without Hugo conventions. The `review-post` skill (`.claude/skills/review-post/`) is the step-by-step procedure: find, check, fix, build, check visually, PR, merge, verify live. It has two helper scripts: `check_images.py` and `check_live.sh`. Check for:
 
+- **Wrong file name.** The post must be `index.md`. A draft saved as `article.md` (or any other name) is published as a separate page at `<slug>/article/` instead of the post, and its `img/` paths no longer resolve. Rename it with plain `mv` (the file is untracked).
 - **Missing front matter.** A `# Title` heading on line 1 with no `---` block fails the build (no description) and has no date. Move the title into front matter (aim for ~60 characters) and delete the H1, because the theme renders the title.
-- **LinkedIn leftovers:** a trailing `#Hashtag` line (remove it; use `tags`), "see my LinkedIn post" with no link (ask John for the URL), bare bold URLs (use descriptive link text).
-- **Alt text.** Open each screenshot and describe what it actually shows. Don't guess from the surrounding text.
+- **LinkedIn leftovers:** a trailing `#Hashtag` line (remove it; use `tags`), "see my LinkedIn post(s)" with no link (ask John for the URL, or drop the line if he says so), bare bold URLs (use descriptive link text).
+- **Alt text and captions.** Open each screenshot and describe what it actually shows. Don't guess from the surrounding text. Also check that the caption and the paragraph around each image match the screenshot. Drafts sometimes reuse a screenshot for the wrong step: in the MAV post, the "ransomware protection" image actually showed the vetoed snapshot card. Check details shown in screenshots, such as request numbers, snapshot names and rule levels, against the text.
 - **Code blocks** without a language: use `text` for the ONTAP CLI and other device CLIs, and `bash`, `xml`, `yaml` and so on where they fit.
-- **Links to the companion GitHub repo:** check that the files the post names exist (`gh api repos/johnhenriksson/<repo>/contents/<path>`) and that names, IDs and env vars match the code.
-- Internal links to related earlier posts. American spelling.
+- **Tables** with an empty header row (`| | |`): give the columns real headers. Otherwise the table renders with a blank header row.
+- **Links to the companion GitHub repo:** check that the files the post names exist (`gh api repos/johnhenriksson/<repo>/contents/<path>`) and that names, IDs and env vars match the code. For example, compare the post's env vars with `*.env.example`, rule IDs and levels with the Wazuh rule XML, and install paths with the systemd unit.
+- Internal links to related earlier posts. American spelling. The ONTAP security posts form a series: [hardening](/blog/2024/ontap-hardening/) → [ransomware alerts to SOC](/blog/2026/ontap-soc-integration/) (Wazuh + Mattermost) → [multi-admin verification](/blog/2026/ontap-mav-integration/) (AD, GLPI, Mattermost, Wazuh). New posts in that area should link back to them.
+- **Date:** use the day it's added. Production builds without `--buildFuture`, so a future date hides the post until that day.
 
 To keep a post out of the repo/site without deleting it locally, it can be listed in `.gitignore` under "unwanted blog posts" (as done for the Proxmox NFS post), or set `draft: true`.
 
