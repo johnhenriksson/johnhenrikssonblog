@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal tech blog of John Henriksson, published at https://johnhenriksson.se/.
+Personal tech blog of John Henriksson, branded **iopswizard** (same name as his YouTube channel), published at https://iopswizard.com/. It moved from https://johnhenriksson.se/ in December 2026. The old domain 301-redirects every path to the new one (see Domains below).
 Topics: NetApp ONTAP, VMware/vSphere, Veeam, Proxmox, Terraform/Packer/Ansible, Kubernetes, homelab.
 
 ## Stack
@@ -8,7 +8,7 @@ Topics: NetApp ONTAP, VMware/vSphere, Veeam, Proxmox, Terraform/Packer/Ansible, 
 - **Hugo** static site generator, built on Netlify with Hugo `0.171.0` (pinned in `netlify.toml`).
 - **Theme:** [hugo-geekblog](https://github.com/thegeeklab/hugo-geekblog) `v6.0.1` (requires Hugo >= 0.160).
   - The theme is **not** in git. `make doc` / `make doc-assets` downloads the release tarball into `themes/` (git-ignored), pinned by `THEME_VERSION` in the `Makefile`.
-- **Hosting/CI:** GitHub (`git@github.com:johnhenriksson/johnhenrikssonblog.git`) → Netlify. Pushing to `main` deploys to production. All contexts build with `hugo --gc --minify` (previews also `--buildFuture`).
+- **Hosting/CI:** GitHub (`git@github.com:johnhenriksson/johnhenrikssonblog.git`) → Netlify. Pushing to `main` deploys to production. The Netlify site is still named `johnhenriksson`, so preview URLs keep that name. All contexts build with `hugo --gc --minify` (previews also `--buildFuture`).
 - Extras: Google Analytics (`[services.googleAnalytics]` in `hugo.toml`, injected via `layouts/partials/head/custom.html`), Disqus comments (`services.disqus`), Atom feed at `/feed.xml`.
 
 ## Commands
@@ -35,7 +35,7 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 ## Repository layout
 
 - `hugo.toml` – site config (baseURL, `locale`, theme, `[params]` incl. home title/description and SEO settings, author cascade for `/blog/`, related-posts config, taxonomy `tags` only (no `authors` taxonomy), Atom output, goldmark `unsafe = true`, class-based syntax highlighting).
-- `netlify.toml` – build command, Hugo version, per-context build commands, and `[[redirects]]` (`/authors/*` → `/about/`, 301). Put future URL moves here too.
+- `netlify.toml` – build command, Hugo version, per-context build commands, and `[[redirects]]`: the domain move (every `http(s)://(www.)johnhenriksson.se/*` → `https://iopswizard.com/:splat`, 301, `force = true`), then `/authors/*` → `/about/`. Old-domain author URLs have their own rules first so they redirect once, not twice. Put future URL moves here too, and avoid redirect chains.
 - `content/blog/<YYYY>/<slug>/index.md` – posts as **page bundles**; images live next to `index.md` (sometimes in an `img/` subfolder).
 - `content/about/index.md` – About page (`type: page`). It starts with `{{< profile >}}` (photo, title, LinkedIn/GitHub from the author data). To change the photo or profile links, edit `data/authors/john.yaml`, not the page.
 - `data/menu/extra.yml` – header menu (Blog, About).
@@ -45,10 +45,10 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 - `layouts/partials/metadata.html` – theme copy (v6.0.1); only change is that the author byline links to the author's `url` (About) instead of an authors list page.
 - `layouts/_default/_markup/render-link.html` – Markdown link hook (theme copy + change): `http(s)` links to other hosts get `target="_blank" rel="noopener"`. Internal links, `#anchors` and `mailto:` stay as they are. A small script in `layouts/partials/head/custom.html` does the same for external links in theme templates (e.g. the footer). Keep internal links in the same tab.
 - `layouts/_default/_markup/render-image.html` – Markdown image hook: resizes bundle PNG/JPG to WebP (800w/1600w), adds width/height and lazy loading, links to the original; **build fails on missing alt text**. Relies on `.gblog-markdown img { height: auto; }` in `static/custom.css`. The theme only sets `max-width: 100%`, so without that rule the width/height attributes squash every image.
-- `layouts/partials/utils/featured.html` + `utils/og-card.html` – `og:image`: feature/cover image if present, else a generated 1200×630 card with the title (`assets/og/base.png` + Liberation Sans fonts in `assets/og/`).
+- `layouts/partials/utils/featured.html` + `utils/og-card.html` – `og:image`: feature/cover image if present, else a generated 1200×630 card with the title, the logo (`assets/images/avatar.png`) and the site's host name taken from `baseURL` (`assets/og/base.png` + Liberation Sans fonts in `assets/og/`).
 - `layouts/robots.txt` – served because `enableRobotsTXT = true`; points to the sitemap.
 - `layouts/partials/head/` – custom head (GA, external-link script, Disqus reload when the color toggle changes), `rel-me.html` and favicons.
-- `static/` – `custom.css` (theme color overrides, brand color `#16537e`, the `height: auto` rule for post images, the `.profile-card` styles, and `#disqus_thread iframe { color-scheme: light; }` which keeps Disqus readable in dark mode), `syntax.css`, `brand.svg`, `favicon/`.
+- `static/` – `custom.css` (theme color overrides, brand color `#16537e`, the `height: auto` rule for post images, the `.profile-card` styles, and `#disqus_thread iframe { color-scheme: light; }` which keeps Disqus readable in dark mode), `syntax.css`, `brand.png` (header logo, set by `params.logo`) and `favicon/`. The logo and every favicon are generated from `assets/images/avatar.png` (the iopswizard hat, 400×400). To change the logo, replace that file and regenerate them with Pillow: 128 px `brand.png`, 16/32 px PNGs, `favicon.ico` (16/32/48), 180 px `apple-touch-icon.png` on white, 192/512 px android icons, and the 150 px mstile. The paths in `site.webmanifest` and `browserconfig.xml` include `/favicon/`.
 - `public/`, `resources/_gen/`, `themes/` – build output, Hugo cache and downloaded theme; all git-ignored.
 
 ## Writing a new post
@@ -105,6 +105,8 @@ New posts are often drafted elsewhere (e.g. for LinkedIn) and dropped in without
 To keep a post out of the repo/site without deleting it locally, it can be listed in `.gitignore` under "unwanted blog posts" (as done for the Proxmox NFS post), or set `draft: true`.
 
 ## Conventions & gotchas
+
+- **Domains:** `iopswizard.com` (apex) is the primary domain in Netlify; `www.iopswizard.com` and the old `johnhenriksson.se` (+ www) are aliases. DNS for both domains is in Cloudflare with **DNS-only (grey cloud)** records pointing at Netlify: no Cloudflare proxy, because Netlify issues the certificates and serves the CDN. `johnhenriksson.se` also has John's email (MXroute MX/SPF records). Keep its DNS, renewal and the redirects in `netlify.toml` for good. Google Analytics (same property) and Disqus (shortname `johnhenriksson-se`, comments migrated to the new domain) are unchanged in the config.
 
 - Commit messages are short and informal; commit/push only when asked — pushing to `main` publishes the site.
 - The working copy is synced from macOS and picks up AppleDouble `._*` files and `.DS_Store`; both are git-ignored. Never force-add them.

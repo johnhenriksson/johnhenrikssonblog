@@ -25,6 +25,58 @@
   HUGO_ENABLEGITINFO = "true"
 
 
+# Domain move (2026-12): johnhenriksson.se -> iopswizard.com. Every old URL gets ONE 301
+# to the same path on the new domain. Keep these (and keep renewing johnhenriksson.se)
+# for good: they carry the old domain's links and rankings over to the new one.
+# Old author pages go straight to /about/ so they don't redirect twice.
+[[redirects]]
+  from = "https://johnhenriksson.se/authors/*"
+  to = "https://iopswizard.com/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.johnhenriksson.se/authors/*"
+  to = "https://iopswizard.com/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://johnhenriksson.se/authors/*"
+  to = "https://iopswizard.com/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.johnhenriksson.se/authors/*"
+  to = "https://iopswizard.com/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://johnhenriksson.se/*"
+  to = "https://iopswizard.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.johnhenriksson.se/*"
+  to = "https://iopswizard.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://johnhenriksson.se/*"
+  to = "https://iopswizard.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.johnhenriksson.se/*"
+  to = "https://iopswizard.com/:splat"
+  status = 301
+  force = true
+
 # The authors taxonomy was removed (single author); send old author pages to About
 [[redirects]]
   from = "/authors/*"

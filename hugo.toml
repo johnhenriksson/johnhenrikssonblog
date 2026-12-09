@@ -1,6 +1,6 @@
-baseURL = 'https://johnhenriksson.se/'
+baseURL = 'https://iopswizard.com/'
 locale = 'en-us'
-title = 'johnhenriksson.se'
+title = 'iopswizard'
 theme = 'hugo-geekblog'
 sectionPagesMenu = 'main'
 enableRobotsTXT = true
@@ -10,7 +10,9 @@ pluralizeListTitles = false
 disablePathToLower = true
 
 [params]
-  homeTitle = 'John Henriksson – NetApp, VMware & infrastructure automation'
+  homeTitle = 'iopswizard – NetApp, VMware & infrastructure automation'
+  # Header logo (static/brand.png, generated from assets/images/avatar.png)
+  logo = 'brand.png'
   description = 'Hands-on guides on NetApp ONTAP, VMware vSphere, Veeam, Proxmox, Kubernetes and infrastructure as code by John Henriksson, NetApp Solution Engineer.'
   geekblogAuthor = 'john'
   # Show date, reading time, tags and author on posts (theme default is "posts")

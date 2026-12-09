@@ -2,7 +2,7 @@
   Override of hugo-geekblog's Markdown link render hook (based on theme v6.0.1).
   Local change: links to other sites open in a new tab (target="_blank",
   rel="noopener") so readers keep the blog open. Links within the site
-  (relative paths, #anchors, and absolute johnhenriksson.se URLs) are unchanged.
+  (relative paths, #anchors, and absolute URLs on the site's own host) are unchanged.
 */ -}}
 {{- $raw := or (hasPrefix .Text "<img") (hasPrefix .Text "<figure") -}}
 {{- $code := hasPrefix .Text "<code" -}}

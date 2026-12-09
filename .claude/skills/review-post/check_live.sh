@@ -4,7 +4,7 @@
 # Waits up to ~7.5 min for the production deploy, then checks the page, sitemap, feed,
 # <title>, og:image and that every image on the page loads.
 set -u
-SITE=https://johnhenriksson.se
+SITE=https://iopswizard.com
 path=${1:?usage: check_live.sh /blog/<year>/<slug>/}
 url=$SITE$path
 
