@@ -35,7 +35,7 @@ The first build takes ~40 s because every image is resized. Netlify has no Hugo 
 ## Repository layout
 
 - `hugo.toml` – site config (baseURL, `locale`, theme, `[params]` incl. home title/description and SEO settings, author cascade for `/blog/`, related-posts config, taxonomy `tags` only (no `authors` taxonomy), Atom output, goldmark `unsafe = true`, class-based syntax highlighting).
-- `netlify.toml` – build command, Hugo version, per-context build commands, and `[[redirects]]`: the domain move (every `http(s)://(www.)johnhenriksson.se/*` → `https://iopswizard.com/:splat`, 301, `force = true`), then `/authors/*` → `/about/`. Old-domain author URLs have their own rules first so they redirect once, not twice. Put future URL moves here too, and avoid redirect chains.
+- `netlify.toml` – build command, Hugo version, per-context build commands, and `[[redirects]]`: a **fallback** for the domain move (every `http(s)://(www.)johnhenriksson.se/*` → `https://iopswizard.com/:splat`, 301, `force = true`; in normal operation Cloudflare does these redirects, see Domains), then `/authors/*` → `/about/`. Old-domain author URLs have their own rules first so they redirect once, not twice. Put future URL moves here too, and avoid redirect chains.
 - `content/blog/<YYYY>/<slug>/index.md` – posts as **page bundles**; images live next to `index.md` (sometimes in an `img/` subfolder).
 - `content/about/index.md` – About page (`type: page`). It starts with `{{< profile >}}` (photo, title, LinkedIn/GitHub from the author data). To change the photo or profile links, edit `data/authors/john.yaml`, not the page.
 - `data/menu/extra.yml` – header menu (Blog, About).
@@ -106,7 +106,15 @@ To keep a post out of the repo/site without deleting it locally, it can be liste
 
 ## Conventions & gotchas
 
-- **Domains:** `iopswizard.com` (apex) is the primary domain in Netlify; `www.iopswizard.com` and the old `johnhenriksson.se` (+ www) are aliases. DNS for both domains is in Cloudflare with **DNS-only (grey cloud)** records pointing at Netlify: no Cloudflare proxy, because Netlify issues the certificates and serves the CDN. `johnhenriksson.se` also has John's email (MXroute MX/SPF records). Keep its DNS, renewal and the redirects in `netlify.toml` for good. Google Analytics (same property) and Disqus (shortname `johnhenriksson-se`, comments migrated to the new domain) are unchanged in the config.
+- **Domains:** `iopswizard.com` (apex) is the primary domain in Netlify, and `www.iopswizard.com` redirects to it. DNS for `iopswizard.com` is in Cloudflare with **DNS-only (grey cloud)** records pointing at Netlify: no Cloudflare proxy, because Netlify issues the certificate and serves the CDN.
+  - **Old domain `johnhenriksson.se`:** the redirects to the new domain are done by **Cloudflare**. Its `@` and `www` records are **proxied (orange cloud)**. The SSL/TLS mode is Full (strict), and Always Use HTTPS is off. Two **Redirect Rules**, in this order, send every `http`/`https`/`www` URL to iopswizard.com in **one hop**:
+    1. `(http.host in {"johnhenriksson.se" "www.johnhenriksson.se"} and starts_with(http.request.uri.path, "/authors/"))` → static `https://iopswizard.com/about/`, 301.
+    2. `(http.host in {"johnhenriksson.se" "www.johnhenriksson.se"})` → dynamic `concat("https://iopswizard.com", http.request.uri.path)`, 301, query string preserved.
+
+    Write the expressions with `http.host in {…}`, not `or`/`and` chains: `and` binds tighter than `or`, and a mis-grouped rule once sent every old URL to `/about/`. After any change to them, check all old sitemap URLs (http apex and https www) for exactly one hop to the matching new URL.
+  - **Netlify side:** `johnhenriksson.se` and `www.johnhenriksson.se` are still domain aliases with a certificate, and the matching rules in `netlify.toml` are only a fallback in case the Cloudflare proxy is turned off. Changing the primary domain dropped `www.johnhenriksson.se` from Netlify, and it had to be re-added as an alias.
+  - **Email:** `johnhenriksson.se` also has John's email (MXroute MX/SPF records, not proxied). Keep its DNS, its renewal and the redirects for good.
+  - **Done in December 2026:** Search Console Change of Address and the Disqus domain migration. Google Analytics uses the same property (`G-577F6CRZMN`). The Disqus shortname is still `johnhenriksson-se`.
 
 - Commit messages are short and informal; commit/push only when asked — pushing to `main` publishes the site.
 - The working copy is synced from macOS and picks up AppleDouble `._*` files and `.DS_Store`; both are git-ignored. Never force-add them.
