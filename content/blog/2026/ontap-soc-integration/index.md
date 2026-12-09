@@ -59,7 +59,7 @@ The screenshots come from my lab, where the storage VM is called `corp_fs`.
 
 ## Step 1: ONTAP, turn on ARP and keep snapshots
 
-ARP watches a volume's file activity: entropy, file extensions and IOPS patterns. The responder can only restore to a snapshot that was taken *before* the attack, so the volume needs a snapshot policy as well.
+ARP watches a volume's file activity: entropy, file extensions and IOPS patterns. The responder can only restore to a snapshot that was taken *before* the attack, so the volume needs a snapshot policy as well. For ARP itself in depth (locked snapshots, a safe test attack, recovery and tuning), see my [step-by-step ARP guide](/blog/2026/ontap-arp-guide/).
 
 ```text
 cluster1::> volume modify -vserver svm_files -volume projects -snapshot-policy default

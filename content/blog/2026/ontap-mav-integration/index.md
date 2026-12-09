@@ -111,7 +111,7 @@ cluster1::> security multi-admin-verify rule create -operation "security anti-ra
 cluster1::> security multi-admin-verify rule create -operation "security anti-ransomware volume pause"   -query "-vserver svm_files"
 ```
 
-`-query` scopes a rule. Leave it out to protect the command on every storage VM. Not every command can be a rule: `volume offline`, for example, can't. ONTAP also ships built-in rules that protect MAV's own settings, so **turning MAV off needs an approval too**. That's the part an attacker can't get around.
+`-query` scopes a rule. Leave it out to protect the command on every storage VM. Not every command can be a rule: `volume offline`, for example, can't. ONTAP also ships built-in rules that protect MAV's own settings, so **turning MAV off needs an approval too**. That's the part an attacker can't get around. To set up the ransomware protection these rules guard, see my [step-by-step ARP guide](/blog/2026/ontap-arp-guide/).
 
 ### 2c. Switch it on
 
