@@ -4,6 +4,7 @@
 */ -}}
 {{- $base := resources.Get "og/base.png" -}}
 {{- $bold := resources.Get "og/LiberationSans-Bold.ttf" -}}
+{{- $logo := (resources.Get "images/avatar.png").Resize "56x56" -}}
 {{- $regular := resources.Get "og/LiberationSans-Regular.ttf" -}}
 
 {{- $title := .Site.Params.homeTitle | default .Site.Title -}}
@@ -14,8 +15,9 @@
   (images.Text $title (dict
     "color" "#ffffff" "size" $size "lineSpacing" 14 "x" 80 "y" 110
     "font" $bold "alignx" "left"))
-  (images.Text "johnhenriksson.se" (dict
-    "color" "#cfe2f3" "size" 34 "x" 80 "y" 568
+  (images.Overlay $logo 80 562)
+  (images.Text (urls.Parse site.BaseURL).Host (dict
+    "color" "#cfe2f3" "size" 34 "x" 152 "y" 574
     "font" $regular "alignx" "left"))
 -}}
 {{- $card := $base | images.Filter $filters -}}
