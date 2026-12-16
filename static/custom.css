@@ -186,16 +186,18 @@
   font-size: 1.4rem;
   font-weight: bold;
 }
-.profile-card__links a {
-  margin-right: 1rem;
+.profile-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
 }
 @media (max-width: 30rem) {
   .profile-card {
     flex-direction: column;
     text-align: center;
   }
-  .profile-card__links a {
-    margin: 0 0.5rem;
+  .profile-card__links {
+    justify-content: center;
   }
 }
 

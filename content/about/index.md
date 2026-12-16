@@ -23,6 +23,6 @@ I graduated from Linnaeus University with a degree in Computer/Information Techn
 
 ## Connect with Me
 
-I think teamwork and ongoing education are powerful. I encourage you to get in touch with me, regardless of your level of experience with IT. You can find me on [LinkedIn](https://www.linkedin.com/in/john-henriksson-1964a690/), and the code from my posts is on [GitHub](https://github.com/johnhenriksson). Together, let's investigate novel technologies, share ideas, and have a significant influence on the IT industry.
+I think teamwork and ongoing education are powerful. I encourage you to get in touch with me, regardless of your level of experience with IT. You can find me on [LinkedIn](https://www.linkedin.com/in/john-henriksson-1964a690/), and the code from my posts is on [GitHub](https://github.com/johnhenriksson). My videos are on YouTube as [iopswizard](https://www.youtube.com/@iopswizard), and new posts and videos are also shared as iopswizard on [Instagram](https://www.instagram.com/iopswizard/), [Facebook](https://www.facebook.com/iopswizard), [Mastodon](https://mastodon.social/@iopswizard) and [Bluesky](https://bsky.app/profile/iopswizard.bsky.social). Together, let's investigate novel technologies, share ideas, and have a significant influence on the IT industry.
 
 I appreciate you stopping by my blog, and I hope to talk to you soon.
