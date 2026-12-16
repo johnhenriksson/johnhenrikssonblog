@@ -1,5 +1,5 @@
 {{- /*
-  Author profile card: photo, name, title and profile links from
+  Author profile card: photo, name, title and profile links (links:) from
   data/authors/<id>.yaml. Usage: {{< profile >}} or {{< profile id="john" >}}
   The photo lives in assets/ so only the resized WebP is published.
 */ -}}
@@ -13,10 +13,11 @@
   <div class="profile-card__text">
     <p class="profile-card__name">{{ $a.name }}</p>
     {{- with $a.title }}<p class="profile-card__title">{{ . }}</p>{{ end }}
+    {{- with $a.links }}
     <p class="profile-card__links">
-      {{- with $a.linkedin }}<a href="{{ . }}" target="_blank" rel="me noopener">LinkedIn</a>{{ end }}
-      {{- with $a.github }}<a href="{{ . }}" target="_blank" rel="me noopener">GitHub</a>{{ end }}
+      {{- range . }}<a href="{{ .url }}" target="_blank" rel="me noopener">{{ .name }}</a>{{ end }}
     </p>
+    {{- end }}
   </div>
 </div>
 {{- end -}}

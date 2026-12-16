@@ -1,7 +1,6 @@
 {{- /* rel-me links (https://microformats.org/wiki/rel-me) from the site author's profile */ -}}
 {{- with index hugo.Data.authors site.Params.geekblogAuthor }}
-  {{- with .linkedin }}<link rel="me" href="{{ . }}" />{{ end }}
-  {{- with .github }}<link rel="me" href="{{ . }}" />{{ end }}
+  {{- range .links }}<link rel="me" href="{{ .url }}" />{{ end }}
 {{- end }}
 {{- /* About page: schema.org ProfilePage so search engines connect the author to their profiles */ -}}
 {{- if eq .RelPermalink "/about/" }}
@@ -9,7 +8,7 @@
     {{- $person := dict "@type" "Person" "name" $a.name "url" ($a.url | absURL) }}
     {{- with $a.title }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end }}
     {{- with $a.photo }}{{ with resources.Get . }}{{ $person = merge $person (dict "image" (.Fill "400x400 Center webp q85").Permalink) }}{{ end }}{{ end }}
-    {{- $same := slice }}{{ with $a.linkedin }}{{ $same = $same | append . }}{{ end }}{{ with $a.github }}{{ $same = $same | append . }}{{ end }}
+    {{- $same := slice }}{{ range $a.links }}{{ $same = $same | append .url }}{{ end }}
     {{- with $same }}{{ $person = merge $person (dict "sameAs" .) }}{{ end }}
     <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ProfilePage" "mainEntity" $person | jsonify | safeJS }}</script>
   {{- end }}

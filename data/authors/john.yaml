@@ -2,5 +2,21 @@ name: John Henriksson
 url: /about/
 title: NetApp Solution Engineer
 photo: images/john-henriksson.jpg   # in assets/, resized at build time
-linkedin: https://www.linkedin.com/in/john-henriksson-1964a690/
-github: https://github.com/johnhenriksson
+# Profile links, in display order. They feed the About page's profile card, the
+# rel="me" links on every page and the About page's schema.org sameAs list.
+# Everything except LinkedIn and GitHub is the iopswizard brand (the channels in Postiz).
+links:
+  - name: YouTube
+    url: https://www.youtube.com/@iopswizard
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/john-henriksson-1964a690/
+  - name: GitHub
+    url: https://github.com/johnhenriksson
+  - name: Instagram
+    url: https://www.instagram.com/iopswizard/
+  - name: Facebook
+    url: https://www.facebook.com/iopswizard
+  - name: Mastodon
+    url: https://mastodon.social/@iopswizard
+  - name: Bluesky
+    url: https://bsky.app/profile/iopswizard.bsky.social
