@@ -114,7 +114,8 @@ To keep a post out of the repo/site without deleting it locally, it can be liste
     Write the expressions with `http.host in {…}`, not `or`/`and` chains: `and` binds tighter than `or`, and a mis-grouped rule once sent every old URL to `/about/`. After any change to them, check all old sitemap URLs (http apex and https www) for exactly one hop to the matching new URL.
   - **Netlify side:** `johnhenriksson.se` and `www.johnhenriksson.se` are still domain aliases with a certificate, and the matching rules in `netlify.toml` are only a fallback in case the Cloudflare proxy is turned off. Changing the primary domain dropped `www.johnhenriksson.se` from Netlify, and it had to be re-added as an alias.
   - **Email:** `johnhenriksson.se` also has John's email (MXroute MX/SPF records, not proxied). Keep its DNS, its renewal and the redirects for good.
-  - **Done in December 2026:** Search Console Change of Address and the Disqus domain migration. Google Analytics uses the same property (`G-577F6CRZMN`). The Disqus shortname is still `johnhenriksson-se`.
+  - **Done in December 2026:** Search Console Change of Address, Bing Webmaster Tools Site Move, and the Disqus domain migration. Google Analytics uses the same property (`G-577F6CRZMN`), and its Search Console link now points to the iopswizard.com property. A web stream can be linked to only one Search Console property, so the old johnhenriksson.se link had to be removed first. The Disqus shortname is still `johnhenriksson-se`.
+  - Keep the johnhenriksson.se properties in Search Console and Bing at least until the move is processed; old search data stays there.
 
 - Commit messages are short and informal; commit/push only when asked — pushing to `main` publishes the site.
 - The working copy is synced from macOS and picks up AppleDouble `._*` files and `.DS_Store`; both are git-ignored. Never force-add them.
